@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: Canvas; color: CanvasText; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.shell { min-height: 100vh; display: grid; grid-template-columns: minmax(260px, 340px) 1fr; }
+.sidebar { border-right: 1px solid color-mix(in srgb, CanvasText 14%, transparent); padding: 18px; min-height: 100vh; position: sticky; top: 0; height: 100vh; overflow: auto; }
+header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+h1 { font-size: 20px; margin: 0; }
+header p { font-size: 12px; opacity: .6; margin: 5px 0 0; }
+.badge { font-size: 10px; font-weight: 800; letter-spacing: .08em; border: 1px solid color-mix(in srgb, CanvasText 18%, transparent); border-radius: 999px; padding: 5px 8px; }
+#search { width: 100%; margin: 16px 0 12px; border: 1px solid color-mix(in srgb, CanvasText 16%, transparent); border-radius: 10px; padding: 10px 11px; background: Canvas; color: CanvasText; }
+.list { display: grid; gap: 7px; }
+.item { text-align: left; width: 100%; border: 1px solid color-mix(in srgb, CanvasText 12%, transparent); background: transparent; color: inherit; border-radius: 10px; padding: 10px; }
+.item:hover, .item.active { background: color-mix(in srgb, CanvasText 7%, transparent); }
+.item strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item span { display: block; margin-top: 4px; opacity: .6; font-size: 11px; }
+.reader { padding: 28px clamp(18px, 4vw, 64px); }
+.empty { max-width: 640px; margin: 15vh auto; opacity: .7; }
+.hidden { display: none; }
+.chat { max-width: 900px; margin: 0 auto; }
+.chat-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; padding-bottom: 18px; border-bottom: 1px solid color-mix(in srgb, CanvasText 12%, transparent); }
+.chat-head h2 { margin: 0; font-size: 24px; line-height: 1.25; }
+.chat-head p { margin: 7px 0 0; font-size: 12px; opacity: .6; }
+.head-actions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-end; }
+.head-actions button { border: 1px solid color-mix(in srgb, CanvasText 16%, transparent); border-radius: 8px; padding: 7px 9px; background: transparent; color: inherit; }
+.head-actions .danger { opacity: .75; }
+.messages { padding: 22px 0 80px; display: grid; gap: 22px; }
+.message { display: grid; grid-template-columns: 88px 1fr; gap: 16px; align-items: start; }
+.role { font-size: 11px; font-weight: 800; text-transform: uppercase; opacity: .55; padding-top: 3px; }
+.body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.58; font-size: 15px; }
+.message.user .body { font-weight: 500; }
+@media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; min-height: auto; height: auto; border-right: 0; border-bottom: 1px solid color-mix(in srgb, CanvasText 14%, transparent); }
+  .reader { padding: 20px; }
+  .chat-head { display: block; }
+  .head-actions { justify-content: flex-start; margin-top: 12px; }
+  .message { grid-template-columns: 1fr; gap: 5px; }
+}
+.branch-divider { margin: 10px 0 2px 104px; padding-top: 18px; border-top: 1px dashed color-mix(in srgb, CanvasText 18%, transparent); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; opacity: .52; }
+.continue-box { position: sticky; bottom: 0; margin-top: 16px; padding: 16px; border: 1px solid color-mix(in srgb, CanvasText 14%, transparent); border-radius: 14px; background: color-mix(in srgb, Canvas 94%, CanvasText 6%); box-shadow: 0 -8px 30px color-mix(in srgb, CanvasText 8%, transparent); }
+.continue-title { display: flex; gap: 18px; justify-content: space-between; align-items: flex-start; }
+.continue-title h3 { margin: 0; font-size: 15px; }
+.continue-title p { margin: 5px 0 0; opacity: .62; font-size: 12px; line-height: 1.45; }
+.shortcut { white-space: nowrap; font-size: 10px; opacity: .5; }
+#continueInput { width: 100%; resize: vertical; min-height: 84px; margin-top: 12px; padding: 11px 12px; border: 1px solid color-mix(in srgb, CanvasText 16%, transparent); border-radius: 10px; background: Canvas; color: CanvasText; line-height: 1.5; font: inherit; }
+.continue-actions { display: flex; gap: 14px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.continue-status { min-height: 18px; font-size: 11px; opacity: .65; line-height: 1.4; }
+#continueBtn { flex: 0 0 auto; border: 0; border-radius: 9px; padding: 9px 12px; font-weight: 750; background: CanvasText; color: Canvas; }
+#continueBtn:disabled { opacity: .45; cursor: default; }
+@media (max-width: 760px) {
+  .branch-divider { margin-left: 0; }
+  .continue-box { position: static; }
+  .continue-title, .continue-actions { display: block; }
+  .shortcut { display: none; }
+  #continueBtn { width: 100%; margin-top: 10px; }
+}
+
+.title-line { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.origin-status { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 8px; font-size: 10px; font-weight: 800; letter-spacing: .03em; border: 1px solid color-mix(in srgb, CanvasText 14%, transparent); }
+.origin-status.available { background: color-mix(in srgb, #16a34a 15%, Canvas); border-color: color-mix(in srgb, #16a34a 40%, transparent); }
+.origin-status.deleted { background: color-mix(in srgb, #dc2626 14%, Canvas); border-color: color-mix(in srgb, #dc2626 42%, transparent); }
+.origin-status.unknown { background: color-mix(in srgb, #d97706 14%, Canvas); border-color: color-mix(in srgb, #d97706 42%, transparent); }
+.origin-banner { margin-top: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, CanvasText 13%, transparent); display: grid; gap: 4px; }
+.origin-banner strong { font-size: 13px; }
+.origin-banner span { font-size: 12px; opacity: .72; line-height: 1.5; }
+.origin-banner.available { background: color-mix(in srgb, #16a34a 8%, Canvas); border-color: color-mix(in srgb, #16a34a 28%, transparent); }
+.origin-banner.deleted { background: color-mix(in srgb, #dc2626 8%, Canvas); border-color: color-mix(in srgb, #dc2626 30%, transparent); }
+.origin-banner.unknown { background: color-mix(in srgb, #d97706 8%, Canvas); border-color: color-mix(in srgb, #d97706 28%, transparent); }
+.item.origin-deleted { border-color: color-mix(in srgb, #dc2626 24%, transparent); }
+.item.origin-available { border-color: color-mix(in srgb, #16a34a 20%, transparent); }
+.item.origin-unknown { border-color: color-mix(in srgb, #d97706 18%, transparent); }

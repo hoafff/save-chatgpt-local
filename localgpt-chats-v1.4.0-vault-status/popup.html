@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocalGPT Chats</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <h1>LocalGPT Chats</h1>
+        <p id="summary">Đang đọc dữ liệu local…</p>
+      </div>
+      <span class="local-badge">LOCAL</span>
+    </header>
+
+    <section class="card">
+      <div class="label">Hiển thị sidebar</div>
+      <div class="segmented" role="group" aria-label="Sidebar mode">
+        <button id="mineMode" class="segment" type="button">This device</button>
+        <button id="allMode" class="segment" type="button">All chats</button>
+      </div>
+      <p class="hint">This device chỉ hiện conversation ID đã lưu trên Chrome profile này.</p>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <div>
+          <div class="label">Chat hiện tại</div>
+          <div id="currentStatus" class="status">Mở một conversation trên ChatGPT.</div>
+        </div>
+        <span id="currentDot" class="dot neutral" aria-hidden="true"></span>
+      </div>
+      <p class="hint">Save / Update copy sẽ tự thêm chat này vào <strong>This device</strong>.</p>
+      <div class="actions">
+        <button id="removeCurrent" class="secondary danger wide" type="button">Remove from This device</button>
+      </div>
+    </section>
+
+    <section class="card vault-card">
+      <div class="row between">
+        <div>
+          <div class="label">Private local vault</div>
+          <div id="snapshotStatus" class="status">Chưa lưu bản sao chat hiện tại.</div>
+        </div>
+        <strong id="vaultCount" class="count-badge">0</strong>
+      </div>
+      <div class="actions vault-actions">
+        <button id="saveSnapshot" class="primary" type="button">Save to Vault + This device</button>
+        <button id="removeSnapshot" class="secondary danger" type="button">Delete copy</button>
+      </div>
+      <button id="openVault" class="wide secondary" type="button">Open saved vault</button>
+      <p class="hint">Một lần Save làm cả hai việc: lưu nội dung vào Vault và đánh dấu chat thuộc This device. Sau đó bản local tự cập nhật khi nội dung thay đổi.</p>
+    </section>
+
+    <section class="card compact">
+      <div class="row between">
+        <span>Đã đánh dấu trên máy này</span>
+        <strong id="chatCount">0 chats</strong>
+      </div>
+    </section>
+
+    <section class="tools">
+      <button id="exportBtn" class="text-button" type="button">Export full backup</button>
+      <label class="text-button file-label">
+        Import backup
+        <input id="importInput" type="file" accept="application/json,.json">
+      </label>
+      <button id="resetBtn" class="text-button danger-text" type="button">Reset local list</button>
+      <button id="clearVaultBtn" class="text-button danger-text" type="button">Clear vault</button>
+    </section>
+
+    <p id="message" class="message" aria-live="polite"></p>
+    <footer>Lưu nội dung chỉ trong Chrome profile • Không gửi lên server riêng</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+:root {
+  color-scheme: light dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 360px;
+  background: Canvas;
+  color: CanvasText;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.app { padding: 16px; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+header p {
+  margin: 5px 0 0;
+  opacity: .65;
+  font-size: 12px;
+}
+
+.local-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  padding: 5px 7px;
+  border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+  border-radius: 999px;
+}
+
+.card {
+  border: 1px solid color-mix(in srgb, CanvasText 14%, transparent);
+  border-radius: 12px;
+  padding: 13px;
+  margin: 10px 0;
+}
+
+.card.compact { padding: 11px 13px; }
+.label { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.hint, .status { font-size: 11px; opacity: .68; margin: 8px 0 0; line-height: 1.4; }
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: color-mix(in srgb, CanvasText 8%, transparent);
+}
+
+.segment {
+  border: 0;
+  border-radius: 7px;
+  padding: 8px 10px;
+  background: transparent;
+  color: inherit;
+}
+
+.segment.active {
+  background: Canvas;
+  box-shadow: 0 1px 3px color-mix(in srgb, CanvasText 16%, transparent);
+  font-weight: 700;
+}
+
+.row { display: flex; align-items: center; gap: 10px; }
+.between { justify-content: space-between; }
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #888;
+  flex: 0 0 auto;
+}
+.dot.mine { background: #1e9e62; }
+.dot.other { background: #d08b16; }
+.dot.neutral { background: #888; }
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.primary, .secondary {
+  border-radius: 9px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, CanvasText 16%, transparent);
+}
+
+.primary {
+  background: CanvasText;
+  color: Canvas;
+  font-weight: 700;
+}
+
+.secondary { background: transparent; color: inherit; }
+.danger { opacity: .78; }
+button:disabled { opacity: .4; cursor: default; }
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 6px 2px 0;
+}
+
+.text-button, .file-label {
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  color: inherit;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.file-label input { display: none; }
+.danger-text { opacity: .7; }
+.message { min-height: 16px; margin: 9px 0 0; font-size: 11px; }
+.message.error { color: #c23b32; }
+.message.success { color: #1e8b59; }
+
+footer {
+  border-top: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+  margin-top: 12px;
+  padding-top: 10px;
+  font-size: 10px;
+  opacity: .55;
+  text-align: center;
+}
+
+.vault-card { border-width: 2px; }
+.vault-actions { grid-template-columns: 1fr auto; }
+.wide { width: 100%; margin-top: 8px; }
+.count-badge {
+  min-width: 28px;
+  text-align: center;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, CanvasText 8%, transparent);
+  font-size: 12px;
+}
+
+.actions .wide { grid-column: 1 / -1; }

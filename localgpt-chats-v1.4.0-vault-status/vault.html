@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LocalGPT Vault</title>
+  <link rel="stylesheet" href="vault.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <header>
+        <div>
+          <h1>LocalGPT Vault</h1>
+          <p id="countText">0 bản lưu</p>
+        </div>
+        <span class="badge">LOCAL</span>
+      </header>
+      <input id="search" type="search" placeholder="Tìm trong tiêu đề / nội dung…" autocomplete="off">
+      <div id="list" class="list"></div>
+    </aside>
+    <main class="reader">
+      <div id="empty" class="empty">
+        <h2>Kho lưu trữ riêng trên máy</h2>
+        <p>Chọn một bản chat ở cột bên trái. Bản đã lưu vẫn đọc được ở đây ngay cả khi conversation gốc trên ChatGPT không còn.</p>
+      </div>
+      <article id="chat" class="chat hidden">
+        <div class="chat-head">
+          <div>
+            <div class="title-line">
+              <h2 id="title"></h2>
+              <span id="originStatus" class="origin-status unknown">Chưa xác minh</span>
+            </div>
+            <p id="meta"></p>
+          </div>
+          <div class="head-actions">
+            <button id="checkOriginal" type="button">Check original</button>
+            <button id="openOriginal" type="button">Open original</button>
+            <button id="openLatest" class="hidden" type="button">Open latest branch</button>
+            <button id="exportOne" type="button">Export JSON</button>
+            <button id="deleteOne" class="danger" type="button">Delete local copy</button>
+          </div>
+        </div>
+        <div id="originBanner" class="origin-banner unknown">
+          <strong>Chưa xác minh bản gốc</strong>
+          <span>Bản local vẫn an toàn trong Vault. Dùng Check original để xác minh conversation trên ChatGPT còn hay đã mất.</span>
+        </div>
+        <div id="messages" class="messages"></div>
+        <section class="continue-box">
+          <div class="continue-title">
+            <div>
+              <h3>Continue conversation</h3>
+              <p>Hỏi tiếp từ bản local. Một chat ChatGPT mới sẽ được tạo, nhưng lịch sử mới vẫn nối vào cùng bản Vault này.</p>
+            </div>
+            <span class="shortcut">Ctrl/⌘ + Enter</span>
+          </div>
+          <textarea id="continueInput" rows="4" placeholder="Nhập câu bạn muốn hỏi tiếp…"></textarea>
+          <div class="continue-actions">
+            <span id="continueStatus" class="continue-status"></span>
+            <button id="continueBtn" type="button">Continue in ChatGPT</button>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+  <script src="vault.js"></script>
+</body>
+</html>

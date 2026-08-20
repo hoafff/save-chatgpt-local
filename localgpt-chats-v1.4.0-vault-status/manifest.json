@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "LocalGPT Chats",
+  "version": "1.4.0",
+  "description": "Keep private local ChatGPT backups, mark saved chats as this-device, detect deleted originals, and continue archived conversations.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://www.chatgpt.com/*"
+  ],
+  "action": {
+    "default_title": "LocalGPT Chats",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://www.chatgpt.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
